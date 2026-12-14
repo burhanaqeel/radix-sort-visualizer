@@ -2,8 +2,6 @@
 
 A Tkinter app that walks through least-significant-digit radix sort one pass at a time. Enter a list of non-negative integers and it shows the array after each digit position is sorted, until the final sorted result.
 
-[Quick start](#quick-start) · [Example](#example) · [MIT license](LICENSE)
-
 ## Quick start
 
 You need Python 3.6 or later with Tkinter. There are no other dependencies.
@@ -33,7 +31,7 @@ For `[170, 45, 75, 90, 802]` the largest number has three digits, so the visuali
 | 2 | Tens | `[802, 45, 170, 75, 90]` |
 | 3 | Hundreds | `[45, 75, 90, 170, 802]` |
 
-Radix sort runs in O(d · (n + k)) time, where d is the number of digits, n is the number of elements and k is the base (10).
+Radix sort runs in O(d(n + k)) time, where d is the number of digits, n is the number of elements and k is the base (10).
 
 ## Project structure
 
@@ -42,3 +40,7 @@ radixsortvisualizer/visualizer.py   Sorting logic and Tkinter interface
 run.py                              Entry point
 setup.py                            Package and console script definition
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
