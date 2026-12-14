@@ -4,8 +4,7 @@ setup(
     name="radix-sort-visualizer",
     version="1.0.0",
     description="A visual educational tool for understanding the Radix Sort algorithm",
-    author="Your Name",
-    author_email="your.email@example.com",
+    author="Burhan Aqeel",
     packages=find_packages(),
     python_requires=">=3.6",
     entry_points={

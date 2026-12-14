@@ -1,132 +1,44 @@
-# 📊 Radix Sort Visualizer
+# Radix Sort Visualizer
 
-<div align="center">
-  <img src="https://img.shields.io/badge/Python-3.x-blue.svg" alt="Python 3.x">
-  <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT License">
-  <img src="https://img.shields.io/badge/UI-Tkinter-orange.svg" alt="Tkinter">
-</div>
+A Tkinter app that walks through least-significant-digit radix sort one pass at a time. Enter a list of non-negative integers and it shows the array after each digit position is sorted, until the final sorted result.
 
+[Quick start](#quick-start) · [Example](#example) · [MIT license](LICENSE)
 
-## 🔍 Overview
+## Quick start
 
-An interactive, educational tool that visualizes the Radix Sort algorithm step-by-step. This application helps students and developers understand how Radix Sort works by displaying each pass of the algorithm with detailed intermediate results.
+You need Python 3.6 or later with Tkinter. There are no other dependencies.
 
-## 🧮 What is Radix Sort?
+```sh
+git clone https://github.com/burhanaqeel/radix-sort-visualizer.git
+cd radix-sort-visualizer
+python run.py
+```
 
-Radix Sort is a non-comparative sorting algorithm that processes integers digit by digit. Unlike comparison-based algorithms (like Quick Sort or Merge Sort), Radix Sort:
+To install it as a command instead, run `pip install -e .` and then `radix-sort-visualizer`.
 
-- Has a time complexity of O(d*(n+k)), where d is the number of digits, n is the number of elements, and k is the range of input (10 for decimal digits)
-- Is stable and efficient for integers and strings
-- Works by sorting numbers based on individual digit positions, from least significant to most significant
+## Using it
 
-## ✨ Features
+1. Enter the size of the array.
+2. Enter the numbers, separated by spaces. **Load Sample** fills in an example.
+3. Click **Start Sorting** to see every pass in the output panel.
+4. Click **Reset** to start over.
 
-- 📋 Step-by-step visualization of the Radix Sort algorithm
-- 🔢 Support for arrays of any size with positive integers
-- 📝 Detailed display of intermediate results after each pass
-- 🔄 Dynamic calculation of required passes based on the largest number
-- 🎯 Sample data loader for quick demonstrations
-- 🧩 Clean, intuitive user interface
+## Example
 
-## 🚀 Getting Started
+For `[170, 45, 75, 90, 802]` the largest number has three digits, so the visualizer runs three stable counting-sort passes:
 
-### Prerequisites
+| Pass | Sorted by | Result |
+| --- | --- | --- |
+| 1 | Ones | `[170, 90, 802, 45, 75]` |
+| 2 | Tens | `[802, 45, 170, 75, 90]` |
+| 3 | Hundreds | `[45, 75, 90, 170, 802]` |
 
-- Python 3.6 or higher
-- Tkinter (usually comes pre-installed with Python)
+Radix sort runs in O(d · (n + k)) time, where d is the number of digits, n is the number of elements and k is the base (10).
 
-### Installation
+## Project structure
 
-#### Option 1: Clone and Run
-
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/burhanaqeel/RadixSort-Visualizer.git
-   ```
-
-2. Set up a virtual environment:
-   ```bash
-   # Create a virtual environment
-   python -m venv venv
-
-   # Activate the virtual environment
-   # On Windows:
-   venv\Scripts\activate
-   # On macOS/Linux:
-   source venv/bin/activate
-   ```
-
-3. Run the application:
-   ```bash
-   python run.py
-   ```
-
-#### Option 2: Install as a Package
-
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/your-username/radix-sort-visualizer.git
-   cd radix-sort-visualizer
-   ```
-
-2. Install the package:
-   ```bash
-   pip install -e .
-   ```
-
-3. Run the application:
-   ```bash
-   radix-sort-visualizer
-   ```
-
-## 💻 How to Use
-
-1. Enter the size of your array in the "Enter size of the array" field
-2. Input your array elements (space-separated integers) in the "Enter the array" field
-3. Click "Start Sorting" to begin the visualization
-4. Observe each pass of the Radix Sort algorithm in the text area
-5. Use "Reset" to clear all inputs and results
-6. Try the "Load Sample" button for a quick demonstration
-
-## 🔬 Understanding the Output
-
-The visualizer shows:
-
-1. The original unsorted array
-2. Each pass of the algorithm, processing one digit position at a time
-3. The intermediate state of the array after each pass
-4. The final sorted array
-
-## 🧪 Example
-
-For the array `[170, 45, 75, 90, 802]`:
-
-1. **First pass**: Sort by the 1's digit (rightmost)
-   - Result: `[170, 90, 802, 45, 75]`
-
-2. **Second pass**: Sort by the 10's digit
-   - Result: `[802, 45, 170, 75, 90]`
-
-3. **Third pass**: Sort by the 100's digit
-   - Result: `[45, 75, 90, 170, 802]`
-
-The final sorted array is `[45, 75, 90, 170, 802]`.
-
-## 🤝 Contributing
-
-Contributions are welcome! Feel free to:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- This project was created as an educational tool for understanding sorting algorithms
-- Inspired by various algorithm visualization projects 
+```text
+radixsortvisualizer/visualizer.py   Sorting logic and Tkinter interface
+run.py                              Entry point
+setup.py                            Package and console script definition
+```
